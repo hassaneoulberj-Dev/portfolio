@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hassane Oulberj · Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for an AI engineer and data analyst, with a home screen, about section with education, skills, filterable project cards and a contact form. Clean white and black layout with concrete-grey panels and a single yellow accent, and a code-editor window as the hero picture. Also known as a personal site, resume site or CV page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a1a19);
+--ink:light-dark(#111111,#f1f1ee);
+--mute:light-dark(#5b5b58,#a9a9a3);
+--plane:light-dark(#d8d8d4,#2a2a28);
+--soft:light-dark(#efefec,#222220);
+--line:light-dark(#111111,#f1f1ee);
+--acc:#ffe600;--acc-ink:#111;
+--code:#151514;}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:700;line-height:1.05;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(32px,5vw,52px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(64px,10vw,120px) 0}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--plane)}
+header .wrap{display:flex;align-items:center;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:19px}
+.logo b{display:grid;place-items:center;width:36px;height:36px;background:var(--acc);color:var(--acc-ink);border-radius:8px;font-size:16px}
+nav{margin-left:auto;display:flex;gap:4px}
+nav a{text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:500;color:var(--mute)}
+nav a:hover,nav a.on{color:var(--ink);background:var(--soft)}
+nav a.on{box-shadow:inset 0 -3px 0 var(--acc)}
+.menu{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--plane);background:none;border-radius:8px;color:var(--ink);font-size:20px;cursor:pointer}
+@media(max-width:760px){
+ .menu{display:block}
+ nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);padding:8px 16px 16px;border-bottom:1px solid var(--plane)}
+ nav.open{display:flex}
+ nav a{padding:14px}
+}
+
+/* hero */
+#home{padding-top:clamp(40px,7vw,90px);background:radial-gradient(circle at 85% 30%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 45%),var(--bg)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
+.pill i{width:9px;height:9px;border-radius:50%;background:#1db954;box-shadow:0 0 0 4px #1db95433}
+.hero h1{font-size:clamp(44px,7vw,84px);margin:20px 0 16px}
+.hero h1 mark{background:linear-gradient(transparent 60%,var(--acc) 60%);color:inherit;padding:0 4px}
+.role{font-size:clamp(19px,2.2vw,24px);font-weight:500;min-height:1.6em}
+.role span{border-right:2px solid var(--ink);padding-right:3px}
+.hero p.lead{color:var(--mute);max-width:46ch;margin:14px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--line);cursor:pointer;font:inherit;font-weight:700;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.btn.sec{background:transparent;color:var(--ink)}
+.socials{display:flex;gap:10px;margin-top:28px}
+.socials a{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--soft);transition:background .15s}
+.socials a:hover{background:var(--acc);color:var(--acc-ink)}
+.socials svg{width:20px;height:20px;fill:currentColor}
+
+/* editor picture */
+.editor{background:var(--code);color:#e8e8e3;border-radius:14px;box-shadow:0 30px 60px -20px #0006;overflow:hidden;font:14.5px/1.7 "JetBrains Mono",ui-monospace,monospace}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#20201e;border-bottom:1px solid #2e2e2b}
+.bar i{width:12px;height:12px;border-radius:50%;background:#3a3a37}
+.bar i:first-child{background:var(--acc)}
+.bar span{margin-left:10px;color:#9a9a94;font-size:13px}
+.editor pre{margin:0;padding:20px 22px 26px;overflow-x:auto;counter-reset:l}
+.editor pre div{white-space:pre}
+.editor pre div::before{counter-increment:l;content:counter(l);display:inline-block;width:2.2em;color:#55554f;user-select:none}
+.k{color:#ffe600}.s{color:#b9e3a6}.p{color:#9ecbff}.c{color:#77776f}
+.cursor{display:inline-block;width:8px;height:1.1em;background:var(--acc);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* stats band */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(40px,6vw,72px);border-top:2px solid var(--line)}
+.stats div{padding:22px 4px}
+.stats b{display:block;font-size:clamp(30px,4vw,44px);line-height:1}
+.stats small{color:var(--mute);font-size:15px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* section heads */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:clamp(32px,5vw,56px)}
+.head p{color:var(--mute);max-width:48ch;margin:0}
+.tag{display:inline-block;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:14px;padding:4px 10px;border-radius:6px;margin-bottom:14px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+.photo{aspect-ratio:2268/3618;border-radius:16px;background:var(--plane);display:grid;place-items:center;position:relative;overflow:hidden}
+.photo .ini{font-size:clamp(90px,14vw,160px);font-weight:800;letter-spacing:-.04em}
+.photo::after{content:"";position:absolute;right:-30px;bottom:-30px;width:140px;height:140px;background:var(--acc);border-radius:50%}
+.photo small{position:absolute;left:16px;bottom:14px;font-size:13px;color:var(--mute);z-index:1}
+.about p{margin:0 0 18px;font-size:18px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.facts div{background:var(--soft);border-radius:12px;padding:16px 18px}
+.facts small{display:block;color:var(--mute);font-size:14px}
+.facts b{font-size:17px}
+@media(max-width:480px){.facts{grid-template-columns:minmax(0,1fr)}}
+
+/* stack */
+#stack{background:var(--soft)}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.groups{grid-template-columns:minmax(0,1fr)}}
+.group{background:var(--bg);border-radius:16px;padding:24px}
+.group h3{font-size:20px;margin-bottom:18px}
+.skill{margin-bottom:16px}
+.skill div{display:flex;justify-content:space-between;font-weight:600;font-size:16px;margin-bottom:6px}
+.skill div span{color:var(--mute);font-weight:500;font-size:14px}
+.track{height:8px;border-radius:99px;background:var(--plane);overflow:hidden}
+.track i{display:block;height:100%;background:var(--ink);border-radius:99px;transform-origin:left;transform:scaleX(0);transition:transform 1s ease}
+.seen .track i{transform:scaleX(1)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips span{border:1px solid var(--plane);border-radius:99px;padding:6px 12px;font-size:15px}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--plane);background:none;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{display:flex;flex-direction:column;border-radius:16px;background:var(--soft);overflow:hidden;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.thumb{aspect-ratio:16/10;display:block;width:100%}
+.card .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:21px}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.card .chips span{font-size:13px;padding:4px 10px;background:var(--bg);border:0}
+.card .links{display:flex;gap:16px;margin-top:auto;padding-top:8px}
+.card .links a{font-weight:700;text-decoration:none;border-bottom:2px solid var(--acc)}
+.note{font-size:14px;color:var(--mute);margin-top:22px}
+
+/* contact */
+#contact{background:var(--ink);color:var(--bg)}
+#contact .head p,#contact .mute{color:color-mix(in srgb,var(--bg) 65%,transparent)}
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px)}
+@media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
+.ways a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 20%,transparent);text-decoration:none;font-size:18px;font-weight:600}
+.ways a small{display:block;font-weight:400;font-size:14px;color:color-mix(in srgb,var(--bg) 60%,transparent)}
+.ways a:hover{color:var(--acc)}
+form{display:grid;gap:16px;background:color-mix(in srgb,var(--bg) 6%,transparent);padding:clamp(20px,3vw,32px);border-radius:16px}
+label{font-weight:600;font-size:15px;display:grid;gap:8px}
+input,textarea{font:inherit;font-size:16px;padding:14px 16px;border-radius:10px;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);background:transparent;color:inherit}
+input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--bg) 45%,transparent)}
+textarea{min-height:140px;resize:vertical}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#msg{min-height:1.4em;font-size:15px;margin:0}
+footer{background:var(--ink);color:color-mix(in srgb,var(--bg) 60%,transparent);font-size:14px;padding:22px 0;border-top:1px solid color-mix(in srgb,var(--bg) 15%,transparent)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.reveal.seen{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.track i{transform:scaleX(1)}}
+.photo img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
+.photo::after{z-index:2;width:110px;height:110px;right:-28px;bottom:-28px}
+.edu{margin-top:28px;border-left:3px solid var(--acc);display:grid;gap:18px;padding-left:20px}
+.edu b{display:block;font-size:17px;line-height:1.35}
+.edu small{color:var(--mute);font-size:15px}
+.cat{font-size:13px;font-weight:700;color:var(--mute)}
+.group .chips span{font-size:15px;background:var(--soft);border:0}
+.note a{font-weight:700}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#home"><b>HO</b>Hassane Oulberj</a>
+  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  <nav id="nav">
+   <a href="#home" class="on">Home</a><a href="#about">About</a><a href="#stack">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section id="home">
+ <div class="wrap">
+  <div class="hero">
+   <div>
+    <span class="pill"><i></i>Open to internships &amp; opportunities</span>
+    <h1>Hi, I'm <mark>Hassane</mark>.</h1>
+    <div class="role">AI engineer &amp; data analyst · I build <span id="type">machine learning models</span></div>
+    <p class="lead">Final-year Master's student in Decision Information Systems and Imaging (SIDI). I turn data into models, dashboards and tools that help people decide and see better.</p>
+    <div class="btns">
+     <a class="btn pri" href="#projects">See my projects &rarr;</a>
+     <a class="btn sec" href="#contact">Contact me</a>
+    </div>
+    <div class="socials">
+     <a href="https://github.com/hassaneoulberj-Dev" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+     <a href="https://www.linkedin.com/in/hassane-oulberj-2b0042322/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2Zm1.8 13.1H3.5V9h3.6v11.5Z"/></svg></a>
+     <a href="mailto:hassane.oulberj@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2V5Zm2 2v.5l8 5 8-5V7H4Zm16 2.8-8 5-8-5V17h16V9.8Z"/></svg></a>
+    </div>
+   </div>
+   <div class="editor" aria-label="A code editor showing a short profile of Hassane">
+    <div class="bar"><i></i><i></i><i></i><span>hassane.py</span></div>
+<pre><div><span class="c"># a quick look at me</span></div><div><span class="p">hassane</span> = {</div><div>  <span class="s">"role"</span>: <span class="s">"AI engineer &amp; data analyst"</span>,</div><div>  <span class="s">"study"</span>: <span class="s">"Master SIDI, final year"</span>,</div><div>  <span class="s">"ml"</span>: [<span class="s">"TensorFlow"</span>, <span class="s">"PyTorch"</span>, <span class="s">"scikit-learn"</span>],</div><div>  <span class="s">"data"</span>: [<span class="s">"Pandas"</span>, <span class="s">"Power BI"</span>, <span class="s">"MySQL"</span>],</div><div>  <span class="s">"vision"</span>: [<span class="s">"OpenCV"</span>, <span class="s">"BLIP"</span>],</div><div>  <span class="s">"based"</span>: <span class="s">"Errachidia, Morocco"</span>,</div><div>}</div><div></div><div><span class="k">model</span>.fit(<span class="p">data</span>)  <span class="c"># → insight</span><span class="cursor"></span></div></pre>
+   </div>
+  </div>
+  <div class="stats">
+   <div><b>8</b><small>Public projects on GitHub</small></div>
+   <div><b>3</b><small>Degrees: DEUST, Licence, Master</small></div>
+   <div><b>5</b><small>Hybrid ML models compared</small></div>
+   <div><b>4</b><small>AI models in one vision assistant</small></div>
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="wrap">
+  <div class="about">
+   <div class="photo reveal"><img src="photo.jpg" alt="Portrait of Hassane Oulberj" width="2268" height="3618"></div>
+   <div class="reveal">
+    <span class="tag">About me</span>
+    <h2>Data in, decisions out.</h2>
+    <p style="margin-top:24px">I'm Hassane Oulberj, a final-year student in the Master's in Systèmes d'Information Décisionnels et Imagerie (SIDI) at the Faculty of Sciences and Techniques of Errachidia, Moulay Ismail University.</p>
+    <p>I work across AI and data: deep learning for images and text, machine learning for security and classification, and business intelligence dashboards. My background in software engineering means I also ship the apps around the models.</p>
+    <div class="edu">
+     <div><b>Master · Systèmes d'Information Décisionnels et Imagerie (SIDI)</b><small>FST Errachidia, Moulay Ismail University · final year</small></div>
+     <div><b>Licence · Génie Logiciel</b><small>Software engineering</small></div>
+     <div><b>DEUST · MIP</b><small>Mathematics, Computer Science, Physics</small></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="stack">
+ <div class="wrap">
+  <div class="head reveal">
+   <div><span class="tag">Skills</span><h2>My toolkit</h2></div>
+   <p>The languages, libraries and tools I use to collect, model and present data.</p>
+  </div>
+  <div class="groups" id="groups"></div>
+ </div>
+</section>
+
+<section id="projects">
+ <div class="wrap">
+  <div class="head reveal">
+   <div><span class="tag">Projects</span><h2>What I've built</h2></div>
+   <div class="filters" id="filters"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note">All projects are on <a href="https://github.com/hassaneoulberj-Dev">my GitHub</a>, most of them academic work from my Master's.</p>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap">
+  <div class="head reveal">
+   <div><span class="tag">Contact</span><h2>Let's work together</h2></div>
+   <p>Looking for an AI or data profile for an internship, a project or a job? Send me a message.</p>
+  </div>
+  <div class="contact">
+   <div class="ways reveal">
+    <a href="mailto:hassane.oulberj@gmail.com"><span>Email<small>hassane.oulberj@gmail.com</small></span>&rarr;</a>
+    <a href="https://www.linkedin.com/in/hassane-oulberj-2b0042322/"><span>LinkedIn<small>Hassane Oulberj</small></span>&rarr;</a>
+    <a href="https://github.com/hassaneoulberj-Dev"><span>GitHub<small>github.com/hassaneoulberj-Dev</small></span>&rarr;</a>
+   </div>
+   <form id="form" class="reveal">
+    <label>Your name<input id="fname" name="name" required placeholder="Jane Doe" autocomplete="name"></label>
+    <label>Email address<input id="femail" name="email" type="email" required placeholder="you@example.com" autocomplete="email"></label>
+    <label>Message<textarea id="ftext" name="message" required placeholder="I'd like to talk about..."></textarea></label>
+    <button class="btn pri" type="submit">Send message &rarr;</button>
+    <p id="msg" class="mute" aria-live="polite"></p>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© <span id="yr"></span> Hassane Oulberj · Errachidia, Morocco</span><a href="#home">Back to top &uarr;</a></div></footer>
+
+<script>
+{
+const EMAIL='hassane.oulberj@gmail.com';
+const GH='https://github.com/hassaneoulberj-Dev/';
+
+const skills=[
+ {g:'AI & machine learning',chips:['TensorFlow','PyTorch','scikit-learn','XGBoost','LSTM','BLIP','Knowledge distillation','OpenCV','scikit-image']},
+ {g:'Data & BI',chips:['Pandas','NumPy','Matplotlib','Power BI','Talend ETL','Data warehousing','ArcGIS','QGIS']},
+ {g:'Languages & tools',chips:['Python','Java','SQL / MySQL','Streamlit','Tkinter','Java Swing','Android','Git & GitHub']}
+];
+
+const projects=[
+ {r:'VizWiz-Darija-Assistant',t:'VizWiz Darija vision assistant',d:'An Android app for blind and visually impaired people: it describes a photo in English, translates it to Moroccan Darija and reads it aloud. Compares BLIP, CNN-LSTM and a distilled model.',tags:['PyTorch','BLIP','Android','TTS'],cat:'AI & ML',v:'vision'},
+ {r:'unsw-nb15-hybrid-detection',t:'Hybrid intrusion detection',d:'Five hybrid models (LSTM, MLP or PCA with tree classifiers) that flag attacks in network traffic on UNSW-NB15, reaching 88.9% accuracy on the official test set.',tags:['TensorFlow','XGBoost','scikit-learn'],cat:'AI & ML',v:'bars'},
+ {r:'afcon-2025-business-intelligence',t:'AFCON 2025 data warehouse',d:'A star-schema data warehouse and Power BI dashboard on matches, teams, players and stadiums of the tournament, built as a team.',tags:['Power BI','Talend','MySQL'],cat:'Data & BI',v:'dash'},
+ {r:'image-contrast-lab',t:'Image contrast lab',d:'A Streamlit app that compares HE, CLAHE, gamma and contrast stretching on grayscale images, with MSE, PSNR and SSIM metrics.',tags:['Streamlit','OpenCV','scikit-image'],cat:'AI & ML',v:'hist'},
+ {r:'iomt-ecc-security',t:'IoMT ECC security',d:'Simulates medical sensors, encrypts their data with ECC and AES-GCM, and uses a decision tree to recommend the right curve.',tags:['Python','ECC','ML'],cat:'AI & ML',v:'lock'},
+ {r:'sig-errachidia',t:'GIS mapping of Errachidia',d:'Maps of land suitable for farming and of desertification risk in Errachidia province, using AHP multi-criteria analysis and NDVI.',tags:['ArcGIS','GIS','AHP'],cat:'Data & BI',v:'map'},
+ {r:'transport-plus-java',t:'Transport Plus',d:'A desktop app to manage coach trips and bookings, with client and admin dashboards and PDF receipts.',tags:['Java Swing','MySQL'],cat:'Software',v:'app'},
+ {r:'pfe-grille-evaluation',t:'Teacher evaluation grid',d:'A desktop app that scores and ranks teacher-researchers from evaluation criteria, with MySQL storage and PDF export.',tags:['Python','Tkinter','MySQL'],cat:'Software',v:'rank'}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+document.getElementById('groups').innerHTML=skills.map(s=>`<div class="group reveal"><h3>${esc(s.g)}</h3><div class="chips">${s.chips.map(c=>`<span>${esc(c)}</span>`).join('')}</div></div>`).join('');
+
+const Y='#ffe600',K='#111',G='#d8d8d4';
+const art={
+ vision:`<rect width="400" height="250" fill="${K}"/><rect x="40" y="40" width="170" height="170" rx="10" fill="#2a2a28"/><circle cx="100" cy="110" r="26" fill="${G}"/><path d="M50 200 110 140 150 175 175 150 205 200Z" fill="${G}" opacity=".6"/><rect x="40" y="40" width="170" height="170" rx="10" fill="none" stroke="${Y}" stroke-width="3"/><rect x="230" y="70" width="130" height="16" rx="8" fill="${Y}"/><rect x="230" y="100" width="100" height="16" rx="8" fill="${G}" opacity=".6"/><rect x="230" y="150" width="130" height="16" rx="8" fill="${G}" opacity=".35"/><rect x="230" y="180" width="80" height="16" rx="8" fill="${G}" opacity=".35"/>`,
+ bars:`<rect width="400" height="250" fill="${G}"/>${[0.886,0.889,0.874].map((v,i)=>`<rect x="${60+i*105}" y="${215-(v-0.8)*1500}" width="70" height="${(v-0.8)*1500}" rx="6" fill="${i==1?Y:K}"/><text x="${95+i*105}" y="${205-(v-0.8)*1500}" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-weight="700" font-size="18" fill="${K}">H${i+3}</text>`).join('')}<rect x="40" y="215" width="320" height="3" fill="${K}"/>`,
+ dash:`<rect width="400" height="250" fill="${Y}"/><rect x="30" y="30" width="105" height="55" rx="8" fill="${K}"/><rect x="148" y="30" width="105" height="55" rx="8" fill="${K}" opacity=".8"/><rect x="266" y="30" width="105" height="55" rx="8" fill="${K}" opacity=".6"/><rect x="30" y="100" width="200" height="120" rx="8" fill="#fff"/><path d="M45 200 80 170 115 180 150 140 185 150 215 115" fill="none" stroke="${K}" stroke-width="4"/><circle cx="300" cy="160" r="55" fill="#fff"/><path d="M300 160V105a55 55 0 0 1 48 82Z" fill="${K}"/>`,
+ hist:`<rect width="400" height="250" fill="#fff"/>${Array.from({length:24},(_,i)=>{const h=20+140*Math.exp(-((i-8)**2)/18);return `<rect x="${40+i*13.5}" y="${210-h}" width="10" height="${h}" fill="${K}" opacity=".85"/>`}).join('')}${Array.from({length:24},(_,i)=>{const h=40+60*Math.abs(Math.sin(i/3));return `<rect x="${40+i*13.5}" y="${210-h}" width="10" height="4" fill="${Y}" stroke="${K}" stroke-width=".5"/>`}).join('')}<rect x="40" y="210" width="320" height="3" fill="${K}"/>`,
+ lock:`<rect width="400" height="250" fill="#1a1a19"/><path d="M170 115v-25a30 30 0 0 1 60 0v25" fill="none" stroke="${G}" stroke-width="12"/><rect x="150" y="112" width="100" height="85" rx="10" fill="${Y}"/><circle cx="200" cy="148" r="10" fill="${K}"/><rect x="196" y="150" width="8" height="24" fill="${K}"/><text x="40" y="60" font-family="JetBrains Mono,monospace" font-size="15" fill="${G}" opacity=".5">secp256k1</text><text x="270" y="220" font-family="JetBrains Mono,monospace" font-size="15" fill="${G}" opacity=".5">AES-GCM</text>`,
+ map:`<rect width="400" height="250" fill="#e9e6dc"/><path d="M60 60 160 30 290 55 350 120 320 210 180 225 70 190 40 120Z" fill="${G}" stroke="${K}" stroke-width="3"/><path d="M120 90 200 70 260 110 230 170 150 175 110 140Z" fill="${Y}" opacity=".9"/><path d="M200 70 260 110 300 90 290 55Z" fill="#9ab17a"/><circle cx="185" cy="125" r="7" fill="${K}"/><text x="198" y="130" font-family="Hanken Grotesk,sans-serif" font-weight="700" font-size="16" fill="${K}">Errachidia</text>`,
+ app:`<rect width="400" height="250" fill="${G}"/><rect x="40" y="30" width="320" height="190" rx="10" fill="#fff"/><rect x="40" y="30" width="80" height="190" rx="10" fill="${K}"/><rect x="55" y="55" width="50" height="10" rx="5" fill="${Y}"/><rect x="55" y="80" width="50" height="10" rx="5" fill="${G}" opacity=".5"/><rect x="55" y="105" width="50" height="10" rx="5" fill="${G}" opacity=".5"/>${[0,1,2,3].map(i=>`<rect x="140" y="${55+i*38}" width="200" height="26" rx="6" fill="${i==0?Y:'#efefec'}"/>`).join('')}`,
+ rank:`<rect width="400" height="250" fill="#fff"/>${[1,2,3,4].map((n,i)=>`<rect x="40" y="${35+i*48}" width="320" height="38" rx="8" fill="${i==0?Y:'#efefec'}"/><text x="58" y="${61+i*48}" font-family="Hanken Grotesk,sans-serif" font-weight="800" font-size="18" fill="${K}">${n}</text><rect x="90" y="${49+i*48}" width="${170-i*30}" height="10" rx="5" fill="${K}" opacity="${0.85-i*.15}"/>`).join('')}`
+};
+const thumb=p=>`<svg class="thumb" viewBox="0 0 400 250" role="img" aria-label="${esc(p.t)} illustration">${art[p.v]}</svg>`;
+
+const cats=['All',...new Set(projects.map(p=>p.cat))];
+let cur='All';
+const fEl=document.getElementById('filters'),gEl=document.getElementById('grid');
+const draw=()=>{
+ fEl.innerHTML=cats.map(c=>`<button type="button" data-c="${esc(c)}" class="${c===cur?'on':''}">${esc(c)}</button>`).join('');
+ gEl.innerHTML=projects.filter(p=>cur==='All'||p.cat===cur).map(p=>`<article class="card">${thumb(p)}<div class="body"><small class="cat">${esc(p.cat)}</small><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="chips">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="links"><a href="${GH+encodeURIComponent(p.r)}">View on GitHub &rarr;</a></div></div></article>`).join('');
+};
+fEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;draw()}});
+draw();
+
+// typing role
+const roles=['machine learning models','data dashboards','computer vision tools','insight from data'];
+const tEl=document.getElementById('type');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ let r=0,ch=roles[0].length,del=true;
+ setInterval(()=>{
+  if(del){ch--;if(ch<=0){del=false;r=(r+1)%roles.length}}
+  else{ch++;if(ch>=roles[r].length+12)del=true}
+  tEl.textContent=roles[r].slice(0,Math.max(0,Math.min(ch,roles[r].length)))},70);
+}
+
+// reveal + active nav
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const links=[...document.querySelectorAll('nav a')];
+const navIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section').forEach(s=>navIo.observe(s));
+
+// mobile menu
+const nav=document.getElementById('nav'),menu=document.getElementById('menu');
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+links.forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
+
+// contact form: opens the visitor's email app
+const form=document.getElementById('form'),msg=document.getElementById('msg');
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const n=form.name.value.trim(),m=form.message.value.trim(),em=form.email.value.trim();
+ location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Portfolio message from '+n)}&body=${encodeURIComponent(m+'\n\n'+n+' · '+em)}`;
+ msg.textContent=`Your email app should open with the message ready. If it doesn't, write to ${EMAIL}.`;
+});
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
